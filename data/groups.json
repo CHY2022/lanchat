@@ -1,0 +1,98 @@
+[
+  {
+    "id": "hall",
+    "name": "公共大厅",
+    "ownerId": "u_5235f370",
+    "members": [
+      "u_5235f370",
+      "u_9454648b",
+      "u_57d703c0",
+      "u_bot"
+    ],
+    "createdAt": 1796288541445,
+    "playlist": [
+      {
+        "id": "v_2f8649c6",
+        "url": "https://v15.yaaabc.com/yyv15/202611/28/UEWwvhyZyL27/video/index.m3u8",
+        "title": "世外2025",
+        "kind": "hls",
+        "addedBy": "u_5235f370",
+        "ts": 1796344495713
+      },
+      {
+        "id": "v_eb2919f5",
+        "url": "https://hn.bfvvs.com/play/epYkwMXa/index.m3u8",
+        "title": "最后的末日",
+        "kind": "hls",
+        "addedBy": "u_57d703c0",
+        "ts": 1796373560821
+      },
+      {
+        "id": "v_ba02e613",
+        "url": "https://vip.ffzy-play9.com/20261106/52341_49694910/index.m3u8",
+        "title": "八仙！",
+        "kind": "hls",
+        "addedBy": "u_57d703c0",
+        "ts": 1796867100291,
+        "status": "approved"
+      }
+    ],
+    "current": "v_ba02e613",
+    "playback": {
+      "state": "playing",
+      "time": 0,
+      "updatedAt": 1796878597710
+    },
+    "mode": "sequence",
+    "watermark": {
+      "enabled": true,
+      "text": "",
+      "image": "https://pan.2li.xyz/uploads/images/20260813171155_6a7d8a5ba5dd6.png"
+    },
+    "muted": [],
+    "perms": {
+      "sendFile": true,
+      "shareFolder": true,
+      "media": true
+    }
+  },
+  {
+    "id": "g_6ced2fa216",
+    "name": "测试群名",
+    "ownerId": "u_5235f370",
+    "members": [
+      "u_5235f370",
+      "u_57d703c0"
+    ],
+    "createdAt": 1796344560910,
+    "playlist": [
+      {
+        "id": "v_b68b21c6",
+        "url": "http://192.168.123.220:8080/uploads/1796712088299_1f0d9f32.mp4",
+        "title": "X2Twitter.com_k2UBAShMNcJl1acO_1280p.mp4",
+        "kind": "video",
+        "addedBy": "u_5235f370",
+        "ts": 1796712099762,
+        "status": "approved",
+        "reviewedAt": 1796712196943
+      }
+    ],
+    "current": "v_b68b21c6",
+    "playback": {
+      "state": "paused",
+      "time": 13.132048,
+      "updatedAt": 1796720326697
+    },
+    "mode": "loop",
+    "watermark": {
+      "enabled": false,
+      "text": "",
+      "image": ""
+    },
+    "perms": {
+      "sendFile": true,
+      "shareFolder": true,
+      "media": true
+    }
+  }
+]

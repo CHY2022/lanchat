@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rp_d382b6abe2",
+    "ts": 1796626916865,
+    "type": "其他违规",
+    "note": "测试",
+    "reporterId": "u_57d703c0",
+    "reporterNick": "系统管理员",
+    "reporterAccount": "admin",
+    "targetId": "u_5235f370",
+    "targetNick": "测试用户",
+    "targetAccount": "ceshi",
+    "convId": "g:hall",
+    "convName": "公共大厅",
+    "msgId": "m_327fc34510a9",
+    "text": "😀举报测试",
+    "status": "done"
+  }
+]

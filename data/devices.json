@@ -1,0 +1,41 @@
+{
+  "dmxfm8pnwnlkd": {
+    "id": "dmxfm8pnwnlkd",
+    "name": "",
+    "machine": "",
+    "room": "",
+    "account": "admin",
+    "nick": "系统管理员",
+    "tcpIp": "192.168.123.1",
+    "lanIp": "-",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "firstSeen": 1796789778096,
+    "lastSeen": 1796806886584
+  },
+  "dmxfszq5m0s3r": {
+    "id": "dmxfszq5m0s3r",
+    "name": "",
+    "machine": "",
+    "room": "",
+    "account": "ceshi",
+    "nick": "测试用户",
+    "tcpIp": "192.168.123.1",
+    "lanIp": "-",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
+    "firstSeen": 1796801115994,
+    "lastSeen": 1796801115994
+  },
+  "dmxgu3ngrxly9": {
+    "id": "dmxgu3ngrxly9",
+    "name": "",
+    "machine": "",
+    "room": "",
+    "account": "admin",
+    "nick": "系统管理员",
+    "tcpIp": "192.168.123.220",
+    "lanIp": "-",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "firstSeen": 1796863444931,
+    "lastSeen": 1796867064257
+  }
+}

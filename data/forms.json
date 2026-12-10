@@ -1,0 +1,39 @@
+{
+  "forms": [
+    {
+      "id": "fm_1e445a5522ab",
+      "convId": "g:g_6ced2fa216",
+      "kind": "collection",
+      "title": "测试",
+      "desc": "测试说明",
+      "anonymous": false,
+      "fields": [
+        {
+          "id": "fd_e00d5b66",
+          "label": "周六团建",
+          "type": "text",
+          "options": [],
+          "required": false
+        }
+      ],
+      "ownerId": "u_57d703c0",
+      "ownerNick": "系统管理员",
+      "createdAt": 1796719618597,
+      "closed": false
+    }
+  ],
+  "responses": [
+    {
+      "id": "r_7cbb2fa18013",
+      "formId": "fm_1e445a5522ab",
+      "userId": "u_5235f370",
+      "account": "ceshi",
+      "nick": "测试用户",
+      "anonymous": false,
+      "values": {
+        "fd_e00d5b66": "参加"
+      },
+      "ts": 1796719643683
+    }
+  ]
+}

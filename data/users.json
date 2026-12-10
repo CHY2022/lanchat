@@ -1,0 +1,82 @@
+[
+  {
+    "id": "u_5235f370",
+    "account": "ceshi",
+    "nick": "测试用户",
+    "passHash": "$2b$10$lC0Pu3eI8NDs5wQpWiGsZOkQhXc5PYHh1ke5d1eEIWKDFJCJtKGYi",
+    "createdAt": 1796344402537,
+    "avatar": "/uploads/1796354425874_a97a2508.png",
+    "profile": {
+      "gender": "",
+      "age": "",
+      "province": "",
+      "city": "",
+      "district": "",
+      "education": "",
+      "phone": "",
+      "email": "",
+      "qq": "",
+      "wechat": "",
+      "weibo": "",
+      "remark": ""
+    },
+    "lastIp": "192.168.123.1",
+    "lastSeen": 1796801109676,
+    "stats": {
+      "days": 3.8,
+      "todaySec": 0,
+      "todayDays": 0,
+      "todayVideos": 0,
+      "day": "2026-12-10"
+    }
+  },
+  {
+    "id": "u_9454648b",
+    "account": "root",
+    "nick": "root",
+    "passHash": "$2b$10$8AIalq3nabFNhbCPsv2Sv.ZkP91aducSICEIiX/8DT1A8t6OH1FR.",
+    "createdAt": 1796344763043,
+    "stats": {
+      "days": 0,
+      "todaySec": 0,
+      "todayDays": 0,
+      "todayVideos": 0,
+      "day": "2026-12-10"
+    },
+    "lastIp": "192.168.1.119",
+    "lastSeen": 1796785940885
+  },
+  {
+    "id": "u_57d703c0",
+    "account": "admin",
+    "nick": "系统管理员",
+    "passHash": "$2b$10$oLozmrd7UJbbE/inHCtBLuwPhuveyhOsXY3a8Jrm3wxcCklHaX/8m",
+    "role": "admin",
+    "banned": false,
+    "builtin": true,
+    "createdAt": 1796352329109,
+    "profile": {},
+    "avatar": "",
+    "lastIp": "192.168.123.220",
+    "lastSeen": 1796373370647,
+    "stats": {
+      "days": 4.8,
+      "todaySec": 21240,
+      "todayDays": 1,
+      "todayVideos": 2,
+      "day": "2026-12-10"
+    }
+  },
+  {
+    "id": "u_bot",
+    "account": "assistant",
+    "nick": "AI 小助手",
+    "role": "bot",
+    "passHash": "",
+    "banned": false,
+    "builtin": true,
+    "createdAt": 1796366504616,
+    "profile": {},
+    "avatar": ""
+  }
+]

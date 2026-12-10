@@ -1,0 +1,129 @@
+{
+  "binds": [],
+  "categories": [
+    "饮料",
+    "酒水",
+    "零食",
+    "水果",
+    "肉类"
+  ],
+  "items": [
+    {
+      "id": "it_4f509f3d18b2",
+      "deleted": false,
+      "category": "饮料",
+      "name": "百事可乐",
+      "spec": "500ml",
+      "price": 4,
+      "stock": 97,
+      "note": ""
+    }
+  ],
+  "orders": [
+    {
+      "id": "o_e63c822a051659b5",
+      "no": "SP20261208202677",
+      "ts": 1796703202677,
+      "userId": "u_57d703c0",
+      "account": "admin",
+      "nick": "系统管理员",
+      "ip": "192.168.123.1",
+      "bind": null,
+      "items": [
+        {
+          "id": "it_4f509f3d18b2",
+          "name": "百事可乐",
+          "spec": "500ml",
+          "price": 4,
+          "qty": 1
+        }
+      ],
+      "total": 4,
+      "remark": "",
+      "status": "confirmed",
+      "confirmerId": "u_57d703c0",
+      "confirmerName": "系统管理员",
+      "confirmTs": 1796703224989
+    },
+    {
+      "id": "o_ba74232dbb50ddb2",
+      "no": "SP20261208358568",
+      "ts": 1796703358568,
+      "userId": "u_57d703c0",
+      "account": "admin",
+      "nick": "系统管理员",
+      "ip": "192.168.123.1",
+      "bind": null,
+      "items": [
+        {
+          "id": "it_4f509f3d18b2",
+          "name": "百事可乐",
+          "spec": "500ml",
+          "price": 4,
+          "qty": 1
+        }
+      ],
+      "total": 4,
+      "remark": "",
+      "status": "cancelled",
+      "confirmerId": "",
+      "confirmerName": "",
+      "confirmTs": 0,
+      "cancelTs": 1796776739644,
+      "cancelBy": "系统管理员"
+    },
+    {
+      "id": "o_3024bca645d5f42e",
+      "no": "SP20261208452285",
+      "ts": 1796711452285,
+      "userId": "u_5235f370",
+      "account": "ceshi",
+      "nick": "测试用户",
+      "ip": "192.168.123.1",
+      "bind": null,
+      "items": [
+        {
+          "id": "it_4f509f3d18b2",
+          "name": "百事可乐",
+          "spec": "500ml",
+          "price": 4,
+          "qty": 1
+        }
+      ],
+      "total": 4,
+      "remark": "",
+      "status": "confirmed",
+      "confirmerId": "u_57d703c0",
+      "confirmerName": "系统管理员",
+      "confirmTs": 1796776756233,
+      "paid": false
+    },
+    {
+      "id": "o_ea71bc3d580f4716",
+      "no": "SP20261208017294",
+      "ts": 1796719017294,
+      "userId": "u_5235f370",
+      "account": "ceshi",
+      "nick": "测试用户",
+      "ip": "192.168.123.1",
+      "bind": null,
+      "items": [
+        {
+          "id": "it_4f509f3d18b2",
+          "name": "百事可乐",
+          "spec": "500ml",
+          "price": 4,
+          "qty": 1
+        }
+      ],
+      "total": 4,
+      "remark": "",
+      "payMethod": "online",
+      "payTs": 1796719032082,
+      "status": "confirmed",
+      "confirmerId": "u_57d703c0",
+      "confirmerName": "系统管理员",
+      "confirmTs": 1796719049656
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "room": {
+    "registrationOpen": true,
+    "hallChat": true,
+    "privateChat": true,
+    "fileUpload": true,
+    "screenShare": true,
+    "mediaRoom": true,
+    "closedNote": "",
+    "shopEnabled": false,
+    "shopPayAccount": "",
+    "shopQrcodes": [
+      {
+        "type": "wechat",
+        "url": "/uploads/1796719000384_fe83b497.png"
+      }
+    ]
+  },
+  "blacklist": {
+    "ips": [],
+    "accounts": []
+  },
+  "vod": {
+    "sources": [
+      {
+        "id": "src_1",
+        "name": "无水印资源",
+        "url": "https://api.wsyzy.net/api.php/provide/vod/from/wsym3u8/at/xml",
+        "type": "xml"
+      },
+      {
+        "id": "src_mx8q2yai",
+        "name": "非凡资源",
+        "url": "http://api.ffzyapi.com/api.php/provide/vod/at/xml/",
+        "type": "xml"
+      },
+      {
+        "id": "src_mx8q6h6k",
+        "name": "红牛资源",
+        "url": "https://www.hongniuzy2.com/api.php/provide/vod/at/xml/",
+        "type": "xml"
+      },
+      {
+        "id": "src_mxcw379z",
+        "name": "无尽资源",
+        "url": "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/at/xml/",
+        "type": "xml"
+      },
+      {
+        "id": "src_mxfsr4jd",
+        "name": "速播资源",
+        "url": "https://subocj.com/api.php/provide/vod/at/xml",
+        "type": "xml"
+      },
+      {
+        "id": "src_mxfw6s4y",
+        "name": "360资源",
+        "url": "https://360zyzz.com/api.php/seaxml/vod/at/xml",
+        "type": "xml"
+      }
+    ],
+    "type": "xml"
+  },
+  "bot": {
+    "enabled": true,
+    "activeModel": "agnes-2.5-flash",
+    "agnesBase": "https://api.agnes-ai.cn/v1",
+    "agnesKey": ",
+    "sfBase": "https://api.siliconflow.cn/v1",
+    "sfKey": "",
+    "system": "你是局域网聊天室里的 AI 助手“小助手”，回答简洁友好、条理清晰，默认使用中文。"
+  },
+  "site": {
+    "name": "泉景检测局域网聊天室",
+    "icon": "/uploads/1796373857290_09af752e.png"
+  },
+  "mediaWindow": {
+    "hall": {
+      "enabled": false,
+      "from": "00:00",
+      "to": "23:59"
+    },
+    "group": {
+      "enabled": false,
+      "from": "00:00",
+      "to": "23:59"
+    },
+    "dm": {
+      "enabled": false,
+      "from": "00:00",
+      "to": "23:59"
+    }
+  },
+  "media": {
+    "proxy": true,
+    "parsers": [
+      {
+        "id": "prs_mxfw1ok8",
+        "name": "速播资源",
+        "url": "https://subojiexi.com/play/?url="
+      },
+      {
+        "id": "prs_mxfw24te",
+        "name": "非凡资源",
+        "url": "https://svip.ffzyplay.com/?url="
+      },
+      {
+        "id": "prs_mxfw355a",
+        "name": "红牛",
+        "url": "https://www.hnjiexi.com/m3u8/?url="
+      },
+      {
+        "id": "prs_mxfw3e2e",
+        "name": "红牛备用",
+        "url": "https://www.hongniujiexi.com/m3u8/?url="
+      },
+      {
+        "id": "prs_mxfw4n56",
+        "name": "无水印",
+        "url": "https://wsyzy.vip/m3u8/?url="
+      },
+      {
+        "id": "prs_mxfw6cxg",
+        "name": "360资源",
+        "url": "https://www.360jiexi.com/player/?url="
+      }
+    ]
+  }
+}

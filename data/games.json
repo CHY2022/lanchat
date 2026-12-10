@@ -1,0 +1,178 @@
+[
+  {
+    "id": "gm_86ee6a19c3fc",
+    "convId": "g:g_6ced2fa216",
+    "kind": "rps",
+    "title": "石头剪子布",
+    "ownerId": "u_5235f370",
+    "ownerNick": "测试用户",
+    "createdAt": 1796712248055,
+    "state": "open",
+    "results": {
+      "u_5235f370": {
+        "uid": "u_5235f370",
+        "nick": "测试用户",
+        "move": "rock",
+        "moveName": "✊ 石头",
+        "cpu": "rock",
+        "cpuName": "✊ 石头",
+        "result": "draw",
+        "ts": 1796712288574
+      },
+      "u_57d703c0": {
+        "uid": "u_57d703c0",
+        "nick": "系统管理员",
+        "move": "paper",
+        "moveName": "✋ 布",
+        "cpu": "paper",
+        "cpuName": "✋ 布",
+        "result": "draw",
+        "ts": 1796712380621
+      }
+    }
+  },
+  {
+    "id": "gm_a196f0247dd1",
+    "convId": "g:g_6ced2fa216",
+    "kind": "dice",
+    "title": "摇骰子猜大小",
+    "ownerId": "u_5235f370",
+    "ownerNick": "测试用户",
+    "createdAt": 1796712313518,
+    "state": "open",
+    "rolls": {
+      "u_57d703c0": {
+        "uid": "u_57d703c0",
+        "nick": "系统管理员",
+        "guess": "big",
+        "guessName": "大",
+        "roll": 6,
+        "win": true,
+        "ts": 1796712427439
+      }
+    }
+  },
+  {
+    "id": "gm_5e0713757d93",
+    "convId": "g:g_6ced2fa216",
+    "kind": "idiom",
+    "title": "成语接龙",
+    "ownerId": "u_5235f370",
+    "ownerNick": "测试用户",
+    "createdAt": 1796712316816,
+    "state": "closed",
+    "chain": [
+      "鸟语花香"
+    ],
+    "current": "鸟语花香",
+    "used": [
+      "鸟语花香"
+    ],
+    "deadline": 1796712616816
+  },
+  {
+    "id": "gm_8354eb2c8763",
+    "convId": "g:g_6ced2fa216",
+    "kind": "rps",
+    "title": "石头剪子布",
+    "ownerId": "u_57d703c0",
+    "ownerNick": "系统管理员",
+    "createdAt": 1796712408060,
+    "state": "open",
+    "results": {
+      "u_5235f370": {
+        "uid": "u_5235f370",
+        "nick": "测试用户",
+        "move": "paper",
+        "moveName": "✋ 布",
+        "cpu": "rock",
+        "cpuName": "✊ 石头",
+        "result": "win",
+        "ts": 1796712450102
+      }
+    }
+  },
+  {
+    "id": "gm_91faa59da7b9",
+    "convId": "g:g_6ced2fa216",
+    "kind": "rps",
+    "title": "石头剪子布",
+    "ownerId": "u_57d703c0",
+    "ownerNick": "系统管理员",
+    "createdAt": 1796719479018,
+    "state": "closed",
+    "mode": "all",
+    "inviteId": "",
+    "inviteNick": "",
+    "round": 1,
+    "phase": "play",
+    "moves": {
+      "u_57d703c0": {
+        "uid": "u_57d703c0",
+        "nick": "系统管理员",
+        "move": "rock",
+        "moveName": "✊ 石头",
+        "ts": 1796719490915
+      },
+      "u_5235f370": {
+        "uid": "u_5235f370",
+        "nick": "测试用户",
+        "move": "paper",
+        "moveName": "✋ 布",
+        "ts": 1796719500338
+      }
+    },
+    "scores": {},
+    "closedAt": 1796719527631,
+    "closedBy": "系统管理员"
+  },
+  {
+    "id": "gm_5c6bb472e9e4",
+    "convId": "g:g_6ced2fa216",
+    "kind": "rps",
+    "title": "石头剪子布",
+    "ownerId": "u_57d703c0",
+    "ownerNick": "系统管理员",
+    "createdAt": 1796719540991,
+    "state": "open",
+    "mode": "duo",
+    "inviteId": "u_5235f370",
+    "inviteNick": "测试用户",
+    "round": 1,
+    "phase": "reveal",
+    "moves": {
+      "u_57d703c0": {
+        "uid": "u_57d703c0",
+        "nick": "系统管理员",
+        "move": "rock",
+        "moveName": "✊ 石头",
+        "ts": 1796719545022
+      },
+      "u_5235f370": {
+        "uid": "u_5235f370",
+        "nick": "测试用户",
+        "move": "paper",
+        "moveName": "✋ 布",
+        "ts": 1796719565008
+      }
+    },
+    "scores": {
+      "u_57d703c0": -1,
+      "u_5235f370": 1
+    },
+    "lastRound": [
+      {
+        "uid": "u_57d703c0",
+        "nick": "系统管理员",
+        "move": "rock",
+        "moveName": "✊ 石头"
+      },
+      {
+        "uid": "u_5235f370",
+        "nick": "测试用户",
+        "move": "paper",
+        "moveName": "✋ 布"
+      }
+    ]
+  }
+]
