@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>局域网聊天室 · 登录 / 注册</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="auth-body">
+  <div class="auth-wrap">
+    <section class="auth-hero">
+      <h1 id="site-name-h1">局域网聊天室</h1>
+      <p class="slogan">群聊 · 私聊 · 传文件 · 全量 Emoji · 一起看听 · 共享屏幕</p>
+      <ul class="hero-list">
+        <li>同一局域网内的电脑 / 手机打开地址即可使用，需先注册账号</li>
+        <li>支持发送任意文件、图片，聊天界面显示账号 / 昵称 / 时间 / IP 水印</li>
+        <li>群主可填写 m3u8 / MP4 / MP3 直链，全群同步一起看、一起听</li>
+        <li>支持共享屏幕给好友、本群（群主）或公共大厅（管理员）</li>
+        <li>支持个人资料、切换用户、离开锁定，管理员有独立后台 <b>/admin</b></li>
+        <li>支持阅后即焚、2 分钟撤回、聊天记录（保留 30 天）、米黄 / 黑色 / 自动主题</li>
+      </ul>
+    </section>
+
+    <section class="auth-card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">登录</button>
+        <button class="tab" data-tab="register">注册</button>
+        <button class="tab tab-help" id="btn-help">使用帮助</button>
+      </div>
+
+      <form id="form-login" class="form" autocomplete="on">
+        <label>账号
+          <input name="account" placeholder="3-20 位字母 / 数字 / 下划线" autocomplete="username" required>
+        </label>
+        <label>密码
+          <input name="password" type="password" placeholder="登录密码" autocomplete="current-password" required>
+        </label>
+        <button class="btn primary block" type="submit">登 录</button>
+      </form>
+
+      <form id="form-register" class="form hidden" autocomplete="on">
+        <label>账号
+          <input name="account" placeholder="3-20 位字母 / 数字 / 下划线" autocomplete="username" required>
+        </label>
+        <label>昵称
+          <input name="nick" placeholder="显示在聊天与水印中" maxlength="20" required>
+        </label>
+        <label>密码
+          <input name="password" type="password" placeholder="至少 4 位" autocomplete="new-password" required>
+        </label>
+        <button class="btn primary block" type="submit">注册并进入</button>
+      </form>
+
+      <p id="auth-msg" class="msg"></p>
+      <p class="tip">首次使用的电脑需要注册；局域网内所有设备登录同一服务后即可互相聊天。<br>管理员请到 <a href="/admin"><b>/admin</b></a> 打开管理后台（默认 <b>admin / admin123</b>）。</p>
+    </section>
+  </div>
+
+  <!-- 使用帮助 -->
+  <div id="help-modal" class="help-modal hidden">
+    <div class="help-card">
+      <header class="help-head">
+        <h3>📖 使用帮助</h3>
+        <button class="help-close" id="help-close">×</button>
+      </header>
+      <div class="help-body">
+        <h4>一、怎么进入聊天室</h4>
+        <ol>
+          <li>在服务器电脑上双击 <b>启动服务器.bat</b>，保持黑色命令行窗口不要关闭。</li>
+          <li>同一局域网（同一路由器 / Wi-Fi）的其他电脑、手机，用浏览器打开窗口里显示的「局域网访问」地址（形如 <b>http://192.168.x.x:8080</b>）。</li>
+          <li>首次使用的设备需要先<b>注册</b>账号（3-20 位字母 / 数字 / 下划线），再登录。</li>
+        </ol>
+        <h4>二、主要功能</h4>
+        <ul>
+          <li><b>群聊 / 私聊</b>：左侧列表选择；点用户或消息里的昵称可查看资料并发起私聊。</li>
+          <li><b>发送文件 / 图片 / 语音</b>：点击输入框右侧的图标；图片支持阅后即焚（私聊）。</li>
+          <li><b>表情</b>：点击笑脸图标，鼠标移到分类标签即切换显示全部表情。</li>
+          <li><b>一起看 / 听</b>：私聊双方、群主（群内）、管理员（大厅）可添加 m3u8 / MP4 / MP3 直链，也可直接搜索在线音乐或影视采集接口添加，支持多选。</li>
+          <li><b>屏幕共享</b>：把屏幕共享给好友、本群（群主）或公共大厅（管理员）。</li>
+          <li><b>群会议</b>：群主在群内点「会议」发起，成员点「会议」加入（多人视频 / 语音）。</li>
+          <li><b>音视频通话</b>：在私聊里点「语音」或「视频」即可呼叫对方。</li>
+          <li><b>AI 小助手</b>：左侧私聊列表的「AI 小助手」可对话，可在顶部切换多个模型（需管理员在后台配置 API Key）。</li>
+          <li><b>撤回 / 聊天记录</b>：消息 2 分钟内可撤回；聊天记录保留 30 天，可下载 / 导入。</li>
+        </ul>
+        <h4>三、常见问题</h4>
+        <ul>
+          <li>语音 / 视频 / 会议无法开启摄像头麦克风？浏览器只允许在安全环境使用摄像头。请在服务器本机用 <b>localhost</b> 打开；其他设备可在浏览器地址栏输入 <b>chrome://flags/#unsafely-treat-insecure-origin-as-secure</b>，把本机 IP 加入白名单后重启浏览器。</li>
+          <li>一起看里的在线音乐搜不到 / 放不了？部分歌曲为付费或无版权；影视搜索需要管理员先在后台配置采集接口。</li>
+          <li>换电脑后聊天记录里的文件打不开？文件只存在发送者所在电脑，请到对应 IP 的电脑上打开。</li>
+          <li>管理员后台：在地址栏输入 <b>/admin</b>（默认 admin / admin123）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <style>
+  .help-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+  .help-modal.hidden{display:none}
+  .help-card{background:#fffdf6;color:#2b2b2b;max-width:620px;width:100%;max-height:88vh;overflow:auto;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+  .help-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #efe7d6;position:sticky;top:0;background:#fffdf6}
+  .help-head h3{margin:0;font-size:17px}
+  .help-close{border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:#7a7365}
+  .help-body{padding:8px 18px 20px;font-size:14px;line-height:1.7}
+  .help-body h4{margin:14px 0 6px;color:#3b6fe0}
+  .help-body ol,.help-body ul{margin:0 0 6px;padding-left:20px}
+  .help-body li{margin:4px 0}
+  .tab-help{margin-left:auto}
+  </style>
+
+  <script>
+  (function(){
+    var m=document.getElementById('help-modal');
+    document.getElementById('btn-help').onclick=function(){m.classList.remove('hidden');};
+    document.getElementById('help-close').onclick=function(){m.classList.add('hidden');};
+    m.addEventListener('click',function(e){if(e.target===m)m.classList.add('hidden');});
+  })();
+  </script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

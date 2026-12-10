@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聊天室管理后台</title>
+<link rel="stylesheet" href="/css/app.css?v43">
+</head>
+<body class="admin-body">
+
+<!-- ================= 登录 ================= -->
+<div id="admin-login" class="admin-login">
+  <div class="admin-login-card">
+    <div class="admin-logo">🛡️</div>
+    <h1>聊天室管理后台</h1>
+    <p class="admin-login-tip">请使用管理员账号登录（默认 admin / admin123）</p>
+    <label>管理员账号<input id="al-account" autocomplete="username" placeholder="管理员账号"></label>
+    <label>密码<input id="al-password" type="password" autocomplete="current-password" placeholder="登录密码"></label>
+    <button class="btn primary block" id="btn-admin-login">登 录</button>
+    <div class="admin-login-err" id="al-err"></div>
+    <a class="admin-back" href="/index.html">← 返回聊天室登录页</a>
+  </div>
+</div>
+
+<!-- ================= 后台主体 ================= -->
+<div id="admin-app" class="admin-app hidden">
+  <header class="admin-top">
+    <div class="admin-top-title"><span>🛡️</span> 聊天室管理后台</div>
+    <div class="admin-top-actions">
+      <span class="admin-who" id="admin-who"></span>
+      <button class="btn ghost" id="btn-admin-refresh">刷新</button>
+      <button class="btn ghost" id="btn-admin-logout">退出</button>
+    </div>
+  </header>
+
+  <nav class="admin-nav" id="admin-nav">
+    <button class="active" data-group="overview">概览</button>
+    <button data-group="room">聊天室</button>
+    <button data-group="users">用户管理</button>
+    <button data-group="groups">群组管理</button>
+    <button data-group="shop">商店<span class="nav-badge hidden" id="nav-badge-shop">0</span></button>
+    <button data-group="media">一起看 / 听</button>
+    <button data-group="bot">AI 聊天机器人</button>
+    <button data-group="blacklist">黑名单</button>
+    <button data-group="reports">违规举报</button>
+    <button data-group="message">全员消息</button>
+  </nav>
+  <div class="admin-subnav" id="admin-subnav"></div>
+
+  <main class="admin-main">
+
+    <!-- 概览 -->
+    <section class="admin-sec" data-sec="overview">
+      <h2>运行概览</h2>
+      <div class="stat-grid" id="stat-grid"></div>
+      <div class="admin-card">
+        <h3>服务器信息</h3>
+        <ul class="kv" id="server-info"></ul>
+      </div>
+    </section>
+
+    <!-- 聊天室开关 -->
+    <section class="admin-sec hidden" data-sec="switch">
+      <h2>聊天室开关（门窗）</h2>
+      <div class="admin-card">
+        <p class="muted">控制聊天室的各项开放状态，保存后立即对所有用户生效。</p>
+        <div class="switch-grid" id="switch-grid"></div>
+        <label class="full">关闭注册时的提示语
+          <input id="sw-closed-note" maxlength="200" placeholder="例如：本聊天室暂停开放，请联系管理员">
+        </label>
+        <label class="full" id="shop-pay-wrap">商店收单账号 / 收款说明
+          <input id="sw-shop-pay" maxlength="120" placeholder="开启商店后展示给用户，如：微信/支付宝收款账号或收款码说明">
+        </label>
+        <div class="full" id="shop-qr-wrap">
+          <div class="shop-qr-title">收款二维码（至少上传一张，用户提交订单后扫码支付）</div>
+          <div class="shop-qr-list">
+            <div class="shop-qr-item qr-wechat">
+              <div class="qr-badge">微信收款码</div>
+              <div class="qr-preview" id="qr-pre-wechat"><span class="qr-empty">未上传</span></div>
+              <div class="qr-ops">
+                <button type="button" class="btn mini" id="qr-btn-wechat">上传</button>
+                <button type="button" class="btn ghost mini" id="qr-del-wechat">删除</button>
+              </div>
+              <input type="file" accept="image/*" hidden id="qr-file-wechat">
+            </div>
+            <div class="shop-qr-item qr-alipay">
+              <div class="qr-badge">支付宝收款码</div>
+              <div class="qr-preview" id="qr-pre-alipay"><span class="qr-empty">未上传</span></div>
+              <div class="qr-ops">
+                <button type="button" class="btn mini" id="qr-btn-alipay">上传</button>
+                <button type="button" class="btn ghost mini" id="qr-del-alipay">删除</button>
+              </div>
+              <input type="file" accept="image/*" hidden id="qr-file-alipay">
+            </div>
+            <div class="shop-qr-item qr-unionpay">
+              <div class="qr-badge">云闪付收款码</div>
+              <div class="qr-preview" id="qr-pre-unionpay"><span class="qr-empty">未上传</span></div>
+              <div class="qr-ops">
+                <button type="button" class="btn mini" id="qr-btn-unionpay">上传</button>
+                <button type="button" class="btn ghost mini" id="qr-del-unionpay">删除</button>
+              </div>
+              <input type="file" accept="image/*" hidden id="qr-file-unionpay">
+            </div>
+          </div>
+        </div>
+        <button class="btn primary" id="btn-save-settings">保存设置</button>
+      </div>
+    </section>
+
+    <!-- 用户管理 -->
+    <section class="admin-sec hidden" data-sec="users">
+      <h2>用户管理</h2>
+      <div class="admin-card">
+        <h3>添加用户</h3>
+        <div class="inline-form">
+          <input id="nu-account" placeholder="账号（3-20 位字母数字下划线）">
+          <input id="nu-nick" placeholder="昵称（可留空）">
+          <input id="nu-password" type="text" placeholder="初始密码（至少 4 位）">
+          <label class="chk"><input type="checkbox" id="nu-admin"> 设为管理员</label>
+          <button class="btn primary" id="btn-add-user">添加</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>全部账号 <span class="muted" id="users-count"></span></h3>
+        <div class="adm-filter">
+          <input id="user-filter" placeholder="按用户名或账号查找用户…">
+          <select id="user-filter-field">
+            <option value="both">用户名 / 账号</option>
+            <option value="nick">仅用户名</option>
+            <option value="account">仅账号</option>
+          </select>
+          <button class="btn ghost" id="btn-user-filter-clear">清除</button>
+        </div>
+        <ul class="adm-list" id="adm-users"></ul>
+      </div>
+    </section>
+
+    <!-- 群组管理 -->
+    <section class="admin-sec hidden" data-sec="groups">
+      <h2>群组管理</h2>
+      <ul class="adm-list" id="adm-groups"></ul>
+    </section>
+
+    <!-- 一起看 / 听 允许时段 -->
+    <section class="admin-sec hidden" data-sec="mediawin">
+      <h2>一起看 / 听 · 允许播放时间段</h2>
+      <div class="admin-card">
+        <p class="muted">开启后，非管理员只能在设定的时段内添加 / 播放片源；管理员始终不受限制。支持跨零点时段（如 22:00 至 02:00）。</p>
+        <div id="mediawin-grid"></div>
+        <button class="btn primary" id="btn-save-mediawin">保存时段设置</button>
+      </div>
+    </section>
+
+    <!-- 大厅媒体 -->
+    <section class="admin-sec hidden" data-sec="hall">
+      <h2>公共大厅 · 一起看 / 听</h2>
+      <div class="admin-card">
+        <h3>按名称搜索并加入播放列表</h3>
+        <div class="ms-tabs">
+          <button class="ms-tab active" data-ms="music">🎵 音乐搜索</button>
+          <button class="ms-tab" data-ms="video">🎬 视频搜索</button>
+        </div>
+        <div class="ms-pane" data-mspane="music">
+          <div class="ms-row">
+            <select id="adm-music-source">
+              <option value="netease">网易云音乐</option>
+              <option value="tencent">QQ 音乐</option>
+              <option value="kugou">酷狗音乐</option>
+              <option value="kuwo">酷我音乐</option>
+              <option value="joox">JOOX</option>
+              <option value="spotify">Spotify</option>
+              <option value="ytmusic">YouTube Music</option>
+            </select>
+            <input id="adm-music-kw" placeholder="歌曲 / 歌手名">
+            <button class="btn ghost mini" id="btn-adm-music-search">搜索</button>
+          </div>
+        </div>
+        <div class="ms-pane hidden" data-mspane="video">
+          <div class="ms-row">
+            <select id="adm-vod-source"><option value="">全部采集源</option></select>
+            <input id="adm-vod-kw" placeholder="影片名称">
+            <button class="btn ghost mini" id="btn-adm-vod-search">搜索</button>
+          </div>
+          <p class="ms-note">视频来源取自「影视采集接口」中配置的采集源，可多选后一键加入大厅播放列表。</p>
+        </div>
+        <div class="ms-results" id="adm-ms-results"></div>
+        <div class="ms-actions">
+          <span class="ms-sel" id="adm-ms-count">已选 0 项</span>
+          <button class="btn primary mini" id="btn-adm-ms-add">加入大厅播放列表</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>手动添加直链</h3>
+        <div class="inline-form">
+          <input id="hall-url" placeholder="m3u8 / MP4 / MP3 直链（http/https）">
+          <input id="hall-title" placeholder="标题（可留空）">
+          <button class="btn primary" id="btn-hall-add">添加到大厅列表</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>播放形式与播放水印</h3>
+        <div class="inline-form">
+          <select id="hall-mode">
+            <option value="sequence">按顺序播放</option>
+            <option value="loop">循环播放</option>
+            <option value="shuffle">随机播放</option>
+          </select>
+          <label class="chk"><input type="checkbox" id="hall-wm-enabled"> 显示播放水印</label>
+          <input id="hall-wm-text" maxlength="60" placeholder="水印文字（显示在播放器右上角）">
+        </div>
+        <div class="inline-form">
+          <input id="hall-wm-image" placeholder="水印图片链接（http/https，可留空）">
+          <button class="btn ghost mini" id="btn-hall-wm-upload">上传图片</button>
+          <input type="file" id="hall-wm-file" accept="image/*" hidden>
+          <button class="btn ghost" id="btn-hall-save">保存播放设置</button>
+        </div>
+        <div class="wm-preview hidden" id="hall-wm-preview"><img alt="水印预览"></div>
+      </div>
+      <div class="admin-card">
+        <h3>大厅播放列表</h3>
+        <ul class="playlist" id="hall-playlist"></ul>
+      </div>
+    </section>
+
+    <!-- 黑名单 -->
+    <section class="admin-sec hidden" data-sec="blacklist">
+      <h2>黑名单（禁止打开聊天室）</h2>
+      <div class="admin-card">
+        <p class="muted">被禁止的 IP 将无法访问聊天室任何页面；被禁止的账号将无法登录。</p>
+        <div class="inline-form">
+          <input id="bl-ip" placeholder="要禁止的 IP，如 192.168.1.23">
+          <button class="btn danger" id="btn-bl-ip">禁止该 IP</button>
+        </div>
+        <ul class="tag-list" id="bl-ips"></ul>
+        <div class="inline-form" style="margin-top:14px">
+          <input id="bl-account" placeholder="要禁止的账号">
+          <button class="btn danger" id="btn-bl-account">禁止该账号</button>
+        </div>
+        <ul class="tag-list" id="bl-accounts"></ul>
+      </div>
+    </section>
+
+    <!-- AI 聊天机器人 -->
+    <section class="admin-sec hidden" data-sec="bot">
+      <h2>AI 聊天机器人</h2>
+      <div class="admin-card">
+        <p class="muted">填写平台 API Key 后，用户可在私聊的「AI 小助手」中选择模型对话。密钥仅保存在本机，不会下发到浏览器；修改后需重新保存。</p>
+        <label class="chk full"><input type="checkbox" id="bot-enabled"> 启用聊天机器人</label>
+        <label class="full">Agnes API 地址<input id="bot-agnes-base" placeholder="https://api.agnes-ai.cn/v1"></label>
+        <label class="full">Agnes API Key<input id="bot-agnes-key" placeholder="留空表示不修改"></label>
+        <label class="full">硅基流动 API 地址<input id="bot-sf-base" placeholder="https://api.siliconflow.cn/v1"></label>
+        <label class="full">硅基流动 API Key<input id="bot-sf-key" placeholder="留空表示不修改"></label>
+        <label class="full">默认模型<select id="bot-active-model"></select></label>
+        <label class="full">系统提示词<textarea id="bot-system" rows="2" maxlength="300" placeholder="你是一个友好的中文助手"></textarea></label>
+        <p class="muted" id="bot-key-status"></p>
+        <button class="btn primary" id="btn-save-bot">保存机器人设置</button>
+      </div>
+    </section>
+
+    <!-- 影视采集 / m3u8 解析接口 -->
+    <section class="admin-sec hidden" data-sec="vod">
+      <h2>影视采集 / m3u8 解析接口（一起看 · 搜索与播放）</h2>
+      <div class="admin-card">
+        <h3>影视采集接口</h3>
+        <p class="muted">可添加多个苹果CMS 风格的采集接口。群主 / 管理员在「一起看」以及本后台「公共大厅 · 一起看 / 听」中按关键词搜索影片时，会从这些采集源检索，支持返回 JSON 或 XML 的接口。</p>
+        <div class="inline-form">
+          <input id="vod-src-name" placeholder="采集源名称（如：主站）">
+          <input id="vod-src-url" placeholder="采集接口地址 https://your-site.com/api.php/provide/vod/">
+          <select id="vod-src-type">
+            <option value="auto">自动识别</option>
+            <option value="json">JSON</option>
+            <option value="xml">XML</option>
+          </select>
+          <button class="btn ghost" id="btn-vod-src-add">添加采集源</button>
+        </div>
+        <ul class="vod-src-list" id="vod-src-list"></ul>
+      </div>
+      <div class="admin-card" style="margin-top:14px">
+        <h3>m3u8 解析接口（播放不通时自动按顺序切换）</h3>
+        <p class="muted">播放 m3u8 时若直链无法播放（跨域、防盗链或需第三方解析），系统会按顺序自动尝试：服务器中转 → 解析接口 1 → 解析接口 2 …… 某一个失败立即切换下一个。可添加多个；解析接口地址支持 {url} 占位符，也可写成以 = 结尾的前缀形式（如 https://jx.example.com/?url=）。</p>
+        <div class="inline-form">
+          <input id="prs-name" placeholder="解析接口名称（如：解析A）">
+          <input id="prs-url" placeholder="解析接口地址 https://jx.example.com/?url=">
+          <button class="btn ghost" id="btn-prs-add">添加解析接口</button>
+        </div>
+        <ul class="vod-src-list" id="prs-list"></ul>
+        <label class="inline chk"><input type="checkbox" id="prs-proxy" checked> 开启服务器中转（解决跨域 / 防盗链导致的无法播放，建议开启）</label>
+      </div>
+      <button class="btn primary" id="btn-save-vod">保存采集与解析设置</button>
+    </section>
+
+    <!-- 聊天室名称与图标 -->
+    <section class="admin-sec hidden" data-sec="site">
+      <h2>聊天室名称与图标</h2>
+      <div class="admin-card">
+        <p class="muted">修改后，登录页、聊天页标题、浏览器标签图标等会同步更新。</p>
+        <label class="full">聊天室名称<input id="site-name" maxlength="40" placeholder="例如：三楼局域网聊天室"></label>
+        <label class="full">图标链接<input id="site-icon" placeholder="图标图片链接（http/https，可留空）"></label>
+        <div class="inline-form">
+          <button class="btn ghost mini" id="btn-site-icon-upload">上传图标</button>
+          <input type="file" id="site-icon-file" accept="image/*" hidden>
+        </div>
+        <div class="wm-preview hidden" id="site-icon-preview"><img alt="图标预览"></div>
+        <button class="btn primary" id="btn-save-site">保存名称与图标</button>
+      </div>
+    </section>
+
+    <!-- 全员消息 -->
+    <section class="admin-sec hidden" data-sec="message">
+      <h2>发送管理员消息给全部用户</h2>
+      <div class="admin-card">
+        <textarea id="msg-text" rows="4" maxlength="2000" placeholder="输入要发送给全部用户的消息（会显示在公共大厅并全站提示）"></textarea>
+        <button class="btn primary" id="btn-send-msg">发送给全部用户</button>
+      </div>
+      <div class="admin-card">
+        <h3>全员公告（仅弹窗提示）</h3>
+        <textarea id="ann-text" rows="3" maxlength="500" placeholder="输入公告内容，向所有在线用户弹窗提示"></textarea>
+        <button class="btn ghost" id="btn-send-ann">广播公告</button>
+      </div>
+    </section>
+
+    <!-- 违规举报 -->
+    <section class="admin-sec hidden" data-sec="reports">
+      <h2>违规举报</h2>
+      <div class="admin-card">
+        <p class="muted">以下为用户对聊天内容提交的违规举报，可标记处理状态或删除。举报类型包含涉黄赌毒、涉及政治、人身攻击、造谣传谣、危害国家安全稳定等。</p>
+        <ul class="adm-list" id="adm-reports"></ul>
+      </div>
+    </section>
+
+    <!-- ================= 商店 ================= -->
+    <section class="admin-sec hidden" data-sec="shopbind">
+      <h2>商店 · 设备 / IP 绑定（机号 / 房间号）</h2>
+      <div class="admin-card">
+        <p class="muted">经路由器 / NAT 上网时，多台设备会共用一个出口 IP，仅靠 IP 无法区分。下面按「设备」绑定机号 / 房间号：每台电脑首次打开聊天页即自动登记为一台设备，可在此命名并绑定；下单、历史账单、水印都会显示对应设备。</p>
+        <div class="inline-form">
+          <button class="btn ghost" id="btn-dev-refresh">刷新设备列表</button>
+        </div>
+        <table class="shop-table">
+          <thead><tr><th>设备名</th><th>账号 / 用户</th><th>来源 IP / 本机</th><th>机号</th><th>房间号</th><th>最后在线 / 设备号</th><th>操作</th></tr></thead>
+          <tbody id="shop-device-tbody"></tbody>
+        </table>
+      </div>
+      <div class="admin-card">
+        <h3>按 IP 绑定（兼容旧写法 / 固定 IP 场景）</h3>
+        <p class="muted">把用户 IP 绑定到机号或房间号（适合每台设备都有独立固定 IP 的场景；同一 IP 下多台设备请使用上方设备绑定）。</p>
+        <div class="inline-form">
+          <input id="shop-bind-ip" placeholder="用户 IP，如 192.168.1.23">
+          <input id="shop-bind-machine" placeholder="机号，如 A08（可留空）">
+          <input id="shop-bind-room" placeholder="房间号，如 305（可留空）">
+          <button class="btn primary" id="btn-shop-bind-add">添加 / 更新绑定</button>
+        </div>
+        <table class="shop-table">
+          <thead><tr><th>序号</th><th>IP 地址</th><th>机号</th><th>房间号</th><th>操作</th></tr></thead>
+          <tbody id="shop-bind-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-sec hidden" data-sec="shopitems">
+      <h2>商店 · 物品管理</h2>
+      <div class="admin-card">
+        <div class="inline-form">
+          <input id="shop-cat-name" placeholder="新物品分类名称">
+          <button class="btn ghost" id="btn-shop-cat-add">新增分类</button>
+        </div>
+        <div class="shop-cats" id="shop-cat-list"></div>
+      </div>
+      <div class="admin-card">
+        <h3 id="shop-item-form-title">添加物品</h3>
+        <div class="shop-item-form">
+          <select id="shop-item-cat"></select>
+          <input id="shop-item-name" placeholder="物品名称">
+          <input id="shop-item-spec" placeholder="规格，如 500ml / 瓶">
+          <input id="shop-item-price" type="number" min="0" step="0.01" placeholder="价格（元）">
+          <input id="shop-item-stock" type="number" min="0" step="1" placeholder="数量">
+          <input id="shop-item-note" placeholder="备注（可留空）">
+          <button class="btn primary" id="btn-shop-item-save">添加物品</button>
+          <button class="btn ghost hidden" id="btn-shop-item-cancel">取消编辑</button>
+        </div>
+        <div class="shop-bulk-bar">
+          <label class="chk"><input type="checkbox" id="shop-check-all"> 全选</label>
+          <button class="btn danger mini" id="btn-shop-item-batchdel">批量删除选中</button>
+        </div>
+        <table class="shop-table">
+          <thead><tr><th>选择</th><th>序号</th><th>分类</th><th>物品名称</th><th>规格</th><th>价格</th><th>数量</th><th>备注</th><th>操作</th></tr></thead>
+          <tbody id="shop-item-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-sec hidden" data-sec="shoporders">
+      <h2>商店 · 订单管理</h2>
+      <div class="admin-card">
+        <div class="inline-form">
+          <label class="chk"><input type="checkbox" id="shop-order-only-pending" checked> 只看待确认</label>
+          <button class="btn ghost" id="btn-shop-order-refresh">刷新订单</button>
+        </div>
+        <table class="shop-table">
+          <thead><tr><th>订单号</th><th>下单时间</th><th>下单物品（规格 × 数量）</th><th>总价</th><th>设备 / IP / 机号 / 房间</th><th>用户名（账号）</th><th>备注</th><th>支付方式</th><th>状态 / 确认人</th><th>操作</th></tr></thead>
+          <tbody id="shop-order-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-sec hidden" data-sec="shopfee">
+      <h2>商店 · 费用管理</h2>
+      <div class="admin-card">
+        <p class="muted">按确认时间统计选定日期段内「已确认订单」的费用，并按确认人（收单人）分组汇总。</p>
+        <div class="inline-form">
+          <input id="shop-fee-from" type="date">
+          <span>至</span>
+          <input id="shop-fee-to" type="date">
+          <button class="btn primary" id="btn-shop-fee-query">统计费用</button>
+        </div>
+        <div class="shop-fee-summary" id="shop-fee-summary"></div>
+        <table class="shop-table">
+          <thead><tr><th>确认人（收单人）</th><th>确认订单数</th><th>费用合计（元）</th></tr></thead>
+          <tbody id="shop-fee-tbody"></tbody>
+        </table>
+        <details class="shop-fee-detail"><summary>查看该时段订单明细</summary>
+          <table class="shop-table">
+            <thead><tr><th>订单号</th><th>确认时间</th><th>用户名（账号）</th><th>总价</th><th>确认人</th></tr></thead>
+            <tbody id="shop-fee-detail-tbody"></tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+
+    <section class="admin-sec hidden" data-sec="shophistory">
+      <h2>商店 · 历史账单</h2>
+      <div class="admin-card">
+        <p class="muted">按订单时间查询历史账单，可按状态与关键字（订单号 / 用户名 / 账号 / 设备名 / IP）筛选。</p>
+        <div class="inline-form">
+          <input id="shop-his-from" type="date">
+          <span>至</span>
+          <input id="shop-his-to" type="date">
+          <select id="shop-his-status">
+            <option value="all">全部状态</option>
+            <option value="pending">待确认</option>
+            <option value="confirmed">已确认</option>
+            <option value="cancelled">已取消</option>
+            <option value="revoked">已撤销</option>
+          </select>
+          <input id="shop-his-kw" placeholder="订单号 / 用户名 / 账号 / 设备名 / IP">
+          <button class="btn primary" id="btn-shop-his-query">查询账单</button>
+        </div>
+        <div class="shop-fee-summary" id="shop-his-summary"></div>
+        <table class="shop-table">
+          <thead><tr><th>订单号</th><th>下单时间</th><th>下单物品（规格 × 数量）</th><th>总价</th><th>设备 / IP / 机号 / 房间</th><th>用户名（账号）</th><th>备注</th><th>支付方式</th><th>状态</th></tr></thead>
+          <tbody id="shop-his-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 片源审核预览 -->
+<div id="media-preview-mask" class="mp-mask hidden">
+  <div class="mp-card">
+    <div class="mp-head"><b id="mp-title">片源预览</b><button class="icon-btn" id="mp-close">&times;</button></div>
+    <div class="mp-body">
+      <video id="mp-video" controls playsinline preload="metadata"></video>
+      <div class="mp-m3u8-tip muted">正在加载片源…</div>
+    </div>
+    <div class="mp-foot muted" id="mp-url"></div>
+  </div>
+</div>
+
+<!-- 右下角帮助悬浮球 -->
+<div id="help-fab" title="管理员帮助">❔</div>
+<div id="help-mask" class="help-mask hidden">
+  <div class="help-card">
+    <div class="help-head"><b id="help-title">管理员帮助</b><button class="icon-btn" id="help-close">&times;</button></div>
+    <div class="help-body" id="help-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/vendor/hls.min.js"></script>
+<script src="/vendor/socket.io.min.js?v43"></script>
+<script src="/js/help.js?v43"></script>
+<script src="/js/admin.js?v43"></script>
+</body>
+</html>
