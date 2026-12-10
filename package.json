@@ -1,0 +1,25 @@
+{
+  "name": "lanchat",
+  "version": "1.0.0",
+  "description": "局域网聊天室：群聊 / 私聊 / 文件传输 / 全量 Emoji / 群内一起听歌看片 / 授权式远程协助",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "lan",
+    "chat",
+    "socket.io",
+    "局域网"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "hls.js": "^1.7.4",
+    "multer": "^2.5.0",
+    "socket.io": "^4.8.4"
+  }
+}
